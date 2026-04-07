@@ -5,7 +5,6 @@ def get_team_info():
     teams_df = pd.DataFrame()
 
     for ii in range(2, 20999):
-        print(f"Team: {ii}")
         team_info = vlr.teams.info(team_id=ii)
         if team_info:
             df = pd.DataFrame([team_info.__dict__])
