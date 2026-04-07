@@ -15,7 +15,7 @@ with engine.connect() as conn:
 
 metadata = MetaData()
 
-employees = Table(
+matches = Table(
     "matches_completed", metadata,
     Column("match_id", Integer, primary_key=True),
     Column("team1", String, nullable=False),
