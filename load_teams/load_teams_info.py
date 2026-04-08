@@ -8,6 +8,8 @@ import time
 start_time = time.time()
 teams_df = get_team_info.get_team_info()
 
+#teams_df.to_csv('team_info.csv', index=False)
+
 engine = create_engine('postgresql://postgres:wian1234@localhost:5432/postgres')
 
 with engine.connect() as conn:
@@ -19,11 +21,14 @@ metadata = MetaData()
 team_info = Table(
     "team_info", metadata,
     Column("team_id", Integer, primary_key=True),
-    Column("tag", String, nullable=False),
+    Column("name", String, nullable=True),
+    Column("tag", String, nullable=True),
     Column("country", String, nullable=False),
     Column("is_active", String, nullable=False),
-    Column("previous_team", String, nullable=False),
-    Column("current_team", String, nullable=False),
+    Column("previous_team_id", Integer, nullable=True),
+    Column("previous_team_name", String, nullable=True),
+    Column("current_team_id", Integer, nullable=True),
+    Column("current_team_name", String, nullable=True),
 )
 
 metadata.create_all(engine)

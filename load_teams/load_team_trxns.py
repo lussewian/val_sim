@@ -6,7 +6,10 @@ import time
 
 
 start_time = time.time()
-teams_df = get_team_trxns.get_team_trxns()
+trxns_df = get_team_trxns.get_team_trxns()
+#trxns_df["date"] = trxns_df["date"].fillna(pd.Timestamp("1900-01-01"))
+
+#trxns_df.to_csv('team_trxns.csv', index=False)
 
 engine = create_engine('postgresql://postgres:wian1234@localhost:5432/postgres')
 
@@ -18,19 +21,19 @@ metadata = MetaData()
 
 team_info = Table(
     "team_transactions", metadata,
-    Column("team_id", Integer, primary_key=True),
-    Column("date", String, nullable=False),
-    Column("action", String, nullable=False),
-    Column("player_id", Integer, nullable=False),
-    Column("ign", String, nullable=False),
-    Column("real_name", String, nullable=False),
-    Column("country", String, nullable=False),
-    Column("position", String, nullable=False)
+    Column("team_id", Integer, nullable=False),
+    Column("date", String, nullable=True),
+    Column("action", String, nullable=True),
+    Column("player_id", Integer, nullable=True),
+    Column("ign", String, nullable=True),
+    Column("real_name", String, nullable=True),
+    Column("country", String, nullable=True),
+    Column("position", String, nullable=True)
 )
 
 metadata.create_all(engine)
 
-teams_df.to_sql(
+trxns_df.to_sql(
     name = "team_transactions",
     con = engine,
     if_exists = "append",
