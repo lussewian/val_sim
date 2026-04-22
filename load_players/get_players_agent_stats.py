@@ -1,13 +1,16 @@
 import vlrdevapi as vlr
+import pandas as pd
 
-# Get all-time agent stats
-stats = vlr.players.agent_stats(player_id=123)
+def get_player_agent_stats():
+    agents_df = pd.DataFrame()
 
-print("Agent Statistics:")
-for s in stats:
-    if s.agent:
-        print(f"\n{s.agent}:")
-        print(f"  Usage: {s.usage_count} times ({s.usage_percent * 100:.1f}%)" if s.usage_percent else "")
-        print(f"  Rating: {s.rating}")
-        print(f"  ACS: {s.acs}")
-        print(f"  K/D: {s.kd}")
+    for ii in range(1, 63598):
+        stats = vlr.players.agent_stats(player_id=ii)
+        if stats:
+            df = pd.DataFrame(stats)
+            df['player_id'] = ii
+            agents_df = pd.concat([agents_df, df])
+
+    agents_df = agents_df.drop("agent_image_url", axis = 1)
+
+    return agents_df
