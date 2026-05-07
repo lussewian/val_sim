@@ -24,9 +24,8 @@ matches = Table(
     Column("event", String, nullable=False),
     Column("status", String, nullable=False),
     Column("date", String, nullable=False),
-    Column("team1_score", Integer, nullable=False),
-    Column("team2_score", Integer, nullable=False),
-
+    Column("team1_score", Integer, nullable=True),
+    Column("team2_score", Integer, nullable=True),
 )
 metadata.create_all(engine)
 

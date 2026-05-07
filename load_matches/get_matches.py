@@ -15,7 +15,7 @@ def get_matches(match_limit):
 
     matches_df = matches_df.drop("time", axis = 1)
     matches_df = matches_df[matches_df['status'] == 'completed']
-    matches_df = matches_df[matches_df['event'].str.contains("VCT|Masters|Champions", na=False)]
+    #matches_df = matches_df[matches_df['event'].str.contains("VCT|Masters|Champions", na=False)]
     matches_df = matches_df.reset_index()
     matches_df = matches_df.drop("index", axis=1)
 
