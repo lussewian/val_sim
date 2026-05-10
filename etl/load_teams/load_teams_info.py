@@ -13,14 +13,14 @@ def run_load_teams_info():
     engine = sql_create_engine("valorant")
 
     with engine.connect() as conn:
-        conn.execute(text("DROP TABLE IF EXISTS matches_completed"))
+        conn.execute(text("DROP TABLE IF EXISTS team_info"))
         conn.commit()
 
     metadata = MetaData()
 
     team_info = Table(
         "team_info", metadata,
-        Column("team_id", Integer, primary_key=True),
+        Column("team_id", Integer, primary_key=True, autoincrement=False),
         Column("name", String, nullable=True),
         Column("tag", String, nullable=True),
         Column("country", String, nullable=False),
@@ -33,7 +33,7 @@ def run_load_teams_info():
 
     metadata.create_all(engine)
 
-    print("Getting matches...")
+    print("Getting team info...")
 
     teams_df = get_team_info.get_team_info()
 
@@ -48,3 +48,5 @@ def run_load_teams_info():
     end_time = time.time()
     total_time = end_time - start_time
     print(f"Fetch time: {total_time} seconds")
+
+run_load_teams_info()

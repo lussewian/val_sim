@@ -20,7 +20,7 @@ def run_load_matches():
 
     matches = Table(
         "matches_completed", metadata,
-        Column("match_id", Integer, primary_key=True, autoincrement=False),
+        Column("match_id", Integer, nullable=False),
         Column("team1", String, nullable=False),
         Column("team2", String, nullable=False),
         Column("event_phase", String, nullable=False),
@@ -34,7 +34,7 @@ def run_load_matches():
 
     print("Getting matches...")
 
-    matches_df = get_matches.get_matches(match_limit = 30000)
+    matches_df = get_matches.get_matches(match_limit = 33127)
     matches_df.to_sql(
         name = "matches_completed",
         con = engine,
@@ -46,3 +46,5 @@ def run_load_matches():
     end_time = time.time()
     total_time = end_time - start_time
     print(f"Fetch time: {total_time} seconds")
+
+run_load_matches()
